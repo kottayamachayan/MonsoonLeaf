@@ -1,0 +1,75 @@
+:root { --leaf: #12382b; --deep: #0b261d; --cream: #fbf8f1; --ink: #26302b; --turmeric: #f5b52e; }
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: page-out .25s ease-in both; }
+::view-transition-new(root) { animation: page-in .45s ease-out both; }
+@keyframes page-out { to { opacity: 0; translate: 0 -16px; } }
+@keyframes page-in { from { opacity: 0; translate: 0 24px; } }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, serif; font-size: 17px; line-height: 1.6; color: var(--ink); background: var(--cream); overflow-x: clip; }
+header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 28px; padding: 14px clamp(18px, 4vw, 48px); background: var(--deep); color: #ffffff; view-transition-name: site-header; }
+.logo { margin: 0; font: 24px/1.2 "Yeseva One", Georgia, serif; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 0; padding: 0; list-style: none; }
+nav a { position: relative; display: block; padding: 8px 0; color: #ffffff; text-decoration: none; transition: color .25s; }
+nav a::after, .big-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: var(--turmeric); transform: scaleX(0); transform-origin: left; transition: transform .35s ease-out; }
+nav a:hover, nav a:focus-visible, nav a[aria-current] { color: var(--turmeric); }
+nav a:hover::after, nav a:focus-visible::after, nav a[aria-current]::after { transform: scaleX(1); }
+a:focus-visible { outline: 2px solid var(--turmeric); outline-offset: 4px; }
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 24px; min-height: 420px; padding: 40px clamp(18px, 5vw, 72px); background: var(--leaf); color: #f2f5ea; overflow: hidden; }
+.hero-text { position: relative; z-index: 1; animation: rise .8s ease-out both; }
+.hero h1 { margin: 0 0 18px; font: clamp(32px, 4.6vw, 56px)/1.08 "Yeseva One", Georgia, serif; text-wrap: balance; }
+.hero p { margin: 0; max-width: 34em; }
+@keyframes rise { from { opacity: 0; translate: 0 28px; } }
+.art { position: relative; height: 380px; }
+.drift { display: block; will-change: translate; }
+.drift svg { display: block; width: 100%; }
+.art .drift { position: absolute; animation: arrive .9s ease-out backwards; }
+@keyframes arrive { from { opacity: 0; scale: .7; } }
+.art .drift:nth-child(1) { width: 46%; left: 26%; top: 24%; }
+.art .drift:nth-child(2) { width: 34%; left: 64%; top: 2%; animation-delay: .12s; }
+.art .drift:nth-child(3) { width: 26%; left: 2%; top: 4%; animation-delay: .24s; }
+.art .drift:nth-child(4) { width: 34%; left: 66%; top: 58%; animation-delay: .36s; }
+.art .drift:nth-child(5) { width: 25%; left: 4%; top: 64%; animation-delay: .48s; }
+.art-3 .drift:nth-child(1) { width: 48%; left: 6%; top: 14%; }
+.art-3 .drift:nth-child(2) { width: 32%; left: 62%; top: 6%; }
+.art-3 .drift:nth-child(3) { width: 38%; left: 52%; top: 50%; }
+.drop { position: absolute; top: -90px; width: 2px; height: 70px; background: linear-gradient(transparent, #a9d3c4); opacity: .5; animation: fall linear 7; animation-fill-mode: forwards; }
+@keyframes fall { to { translate: -60px 760px; } }
+.body { max-width: 860px; margin: 0 auto; padding: 24px clamp(18px, 4vw, 40px) 64px; }
+section { transition: opacity .7s ease-out, translate .7s ease-out; }
+section.wait { opacity: 0; translate: 0 48px; }
+h2 { margin: 44px 0 10px; font: clamp(23px, 3vw, 30px)/1.2 "Yeseva One", Georgia, serif; color: var(--leaf); text-wrap: balance; }
+p { margin: 0 0 14px; }
+li { margin-bottom: 6px; }
+.body a { color: #1b6a4b; overflow-wrap: anywhere; }
+.scroll { overflow-x: auto; }
+table { width: 100%; margin: 12px 0 16px; border-collapse: collapse; font-size: 16px; }
+caption { padding-bottom: 8px; text-align: left; font-style: italic; }
+th, td { padding: 11px 12px; border-bottom: 1px solid #d5ceb9; text-align: left; vertical-align: top; }
+thead th { background: var(--leaf); color: #ffffff; }
+tbody tr { transition: background .25s; }
+tbody tr:hover { background: #fcebc2; }
+blockquote { margin: 18px 0; padding: 14px 20px; background: #fcebc2; }
+blockquote p { margin: 0; }
+.big-links { background: var(--leaf); overflow: hidden; }
+.big-links a { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 14px clamp(18px, 5vw, 72px); border-bottom: 1px solid #3d6757; color: #ffffff; text-decoration: none; font: clamp(42px, 9vw, 104px)/1.15 "Yeseva One", Georgia, serif; transition: color .3s; }
+.big-links a::after { bottom: -1px; height: 4px; transition-duration: .55s; }
+.big-links .word { transition: translate .45s ease-out; }
+.big-links .drift { width: clamp(72px, 13vw, 150px); flex: none; }
+.big-links svg { transition: transform .5s ease-out; }
+.big-links a:hover, .big-links a:focus-visible { color: var(--turmeric); }
+.big-links a:hover::after, .big-links a:focus-visible::after { transform: scaleX(1); }
+.big-links a:hover .word, .big-links a:focus-visible .word { translate: 24px 0; }
+.big-links a:hover svg, .big-links a:focus-visible svg { transform: rotate(-16deg) scale(1.15); }
+footer { padding: 24px clamp(18px, 5vw, 72px) 32px; background: var(--deep); color: #d3ded7; font-size: 15px; }
+footer p { margin: 0 0 4px; }
+@media (max-width: 680px) {
+.hero { grid-template-columns: minmax(0, 1fr); padding-block: 32px 20px; }
+.art { height: 250px; max-width: 320px; width: 100%; margin: 0 auto; }
+nav ul { gap: 0 16px; }
+table { font-size: 14px; }
+th, td { padding: 9px 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after, ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; }
+}
+@media print { section.wait { opacity: 1; translate: none; } header { position: static; } }
